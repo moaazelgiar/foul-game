@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#2a8fb8">
+<title>مطعم الفول والطعمية</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" id="symbols"></svg>
+<div id="viewport">
+  <div id="stage">
+
+    <!-- شاشة الدخول -->
+    <section id="screen-login" class="screen">
+      <div class="login-logo" id="login-logo"></div>
+      <h1>مطعم الفول والطعمية</h1>
+      <p class="sub">اشتغل في المحل، وسّع شغلك، وطوّر مطعمك</p>
+      <label class="field">
+        <span>اسمك</span>
+        <input id="name-input" type="text" maxlength="14" placeholder="اكتب اسمك هنا" autocomplete="off">
+      </label>
+      <div class="field-label">اختار مدينتك</div>
+      <div id="city-list"></div>
+      <div id="login-note" class="note"></div>
+      <button id="btn-start" class="big-btn green">ابدأ الشغل</button>
+    </section>
+
+    <!-- المحل -->
+    <section id="screen-game" class="screen hidden">
+      <div id="scene"></div>
+      <div id="sign"><span id="sign-text"></span></div>
+      <div id="hud">
+        <div class="hud-top">
+          <div class="pill" id="hud-day">اليوم ١</div>
+          <div class="pill money"><svg class="ic"><use href="#i-coin"/></svg><b id="hud-earned">0</b><small id="hud-goal">/ 90</small></div>
+          <div class="pill timer"><div id="time-fill"></div><span id="time-text">80</span></div>
+          <button class="round" id="btn-quran" aria-label="القرآن"><svg class="ic"><use href="#i-quran"/></svg></button>
+          <button class="round" id="btn-sound" aria-label="الصوت"></button>
+          <button class="round" id="btn-pause" aria-label="إيقاف"><svg class="ic"><use href="#i-pause"/></svg></button>
+        </div>
+        <div id="nowplaying" class="hidden"></div>
+      </div>
+      <div id="customers"></div>
+      <div id="thief-layer"></div>
+
+      <div id="order-line">اختار زبون وحضّر طلبه</div>
+
+      <div id="station">
+        <button id="fryer" class="fryer"><div class="fryer-art" id="fryer-art"></div><div class="fryer-count" id="fryer-count"></div><div class="fryer-label" id="fryer-label">طعمية</div></button>
+        <div id="plate" class="plate"><div id="plate-art"></div><div id="plate-chips"></div></div>
+        <div id="drink-slot" class="drink-slot"><div class="glass" id="glass"><div class="liquid" id="liquid"></div><div class="zone" id="zone"></div></div><div id="drink-icon"></div></div>
+      </div>
+
+      <div id="ingredients">
+        <button class="ing" data-k="foul"><svg class="ic"><use href="#i-foul"/></svg><span>فول</span></button>
+        <button class="ing" data-k="tahini"><svg class="ic"><use href="#i-tahini"/></svg><span>طحينة</span></button>
+        <button class="ing" data-k="salad"><svg class="ic"><use href="#i-salad"/></svg><span>سلطة</span></button>
+        <button class="ing" data-k="fries"><svg class="ic"><use href="#i-fries"/></svg><span>بطاطس</span></button>
+        <button class="ing" data-k="shatta"><svg class="ic"><use href="#i-shatta"/></svg><span>شطة</span></button>
+        <button class="ing trash" id="btn-trash"><svg class="ic"><use href="#i-trash"/></svg><span>ارمي</span></button>
+      </div>
+      <div id="drinks">
+        <button class="drk" id="btn-tea"><svg class="ic"><use href="#i-tea"/></svg><span>شاي (اضغط واسيب)</span></button>
+        <button class="drk" data-d="cola"><svg class="ic"><use href="#i-cola"/></svg><span>كولا</span></button>
+        <button class="drk" data-d="juice"><svg class="ic"><use href="#i-juice"/></svg><span>عصير</span></button>
+      </div>
+      <button id="btn-deliver" class="big-btn green deliver">سلّم الطلب</button>
+
+      <div id="flies"></div>
+      <div id="toasts"></div>
+      <div id="ghost"></div>
+    </section>
+
+    <!-- نهاية اليوم + التطوير -->
+    <section id="screen-day" class="screen hidden">
+      <div class="paper">
+        <h2 id="day-title">انتهى اليوم</h2>
+        <div class="takings"><svg class="ic big"><use href="#i-coin"/></svg><div><div class="lbl">إيراد النهاردة</div><div class="val" id="day-earned">0</div></div><div class="goalbox"><div class="lbl">الهدف</div><div class="val" id="day-goal">0</div></div></div>
+        <div class="bar"><div id="day-bar"></div></div>
+        <div id="day-msg" class="msg"></div>
+        <div class="stats" id="day-stats"></div>
+        <div class="cashline">معاك دلوقتي: <b id="day-cash">0</b> جنيه</div>
+        <h3>طوّر المحل</h3>
+        <div id="upgrades"></div>
+        <button id="btn-next" class="big-btn green">يوم جديد</button>
+      </div>
+    </section>
+
+    <!-- إيقاف -->
+    <section id="screen-pause" class="screen overlay hidden">
+      <div class="paper small">
+        <h2>إيقاف مؤقت</h2>
+        <button class="big-btn green" id="btn-resume">كمّل</button>
+        <button class="big-btn gray" id="btn-quit">اخرج للقائمة</button>
+      </div>
+    </section>
+
+    <!-- مشغل القرآن -->
+    <section id="screen-quran" class="screen overlay hidden">
+      <div class="paper quran">
+        <div class="qhead"><svg class="ic big"><use href="#i-quran"/></svg><h2>مشغل القرآن</h2><button class="round dark" id="q-close">×</button></div>
+        <label class="field"><span>القارئ</span><select id="q-reciter"></select></label>
+        <label class="field"><span>السورة</span><select id="q-surah"></select></label>
+        <div class="qctl">
+          <button class="qbtn" id="q-prev">السابقة</button>
+          <button class="qbtn main" id="q-play">تشغيل</button>
+          <button class="qbtn" id="q-next">التالية</button>
+        </div>
+        <label class="field"><span>الصوت</span><input type="range" id="q-vol" min="0" max="1" step="0.05" value="0.7"></label>
+        <div id="q-status" class="note"></div>
+        <div class="mine">
+          <div class="field-label">صوتك أنت</div>
+          <div id="q-mine-list"></div>
+          <label class="qbtn file">اختار ملف صوت من الموبايل<input type="file" id="q-file" accept="audio/*"></label>
+          <div class="note small">ولو عايز تحط ملفاتك جوه اللعبة نفسها: حطها في فولدر audio واكتب أسماءها في audio/playlist.js</div>
+        </div>
+        <div class="note small">التلاوات بث مباشر من الإنترنت (mp3quran.net و islamic.network) ومحتاجة نت.</div>
+      </div>
+    </section>
+  </div>
+</div>
+<audio id="quran-audio" preload="none"></audio>
+<script src="js/data.js"></script>
+<script src="audio/playlist.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
